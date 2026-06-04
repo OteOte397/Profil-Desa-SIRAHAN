@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Profil Desa Sirahan | Cluwak, Pati</title>
+    <!-- Google Fonts & Font Awesome CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fefdf8;
+            color: #2c3e2f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        /* custom color palette: nuansa alam & tradisional */
+        
+         :root {
+            --primary: #2b6e3c;
+            --primary-dark: #1f542c;
+            --secondary: #f5b042;
+            --soft-cream: #fff9ef;
+            --stone: #5a5e4b;
+            --light-gray: #f0f2e9;
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* navbar */
+        
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(2px);
+            background: rgba(255, 255, 245, 0.96);
+            border-bottom: 1px solid #e9e2cf;
+        }
+        
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.3px;
+        }
+        
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--stone);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2d3e2a;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        /* hero section */
+        
+        .hero {
+            background: linear-gradient(105deg, #eef5e6 0%, #fff3e2 100%);
+            border-radius: 0 0 3rem 3rem;
+            margin-bottom: 3rem;
+            padding: 4rem 0 5rem;
+        }
+        
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2.5rem;
+        }
+        
+        .hero-text {
+            flex: 1.2;
+        }
+        
+        .hero-text .badge {
+            background: var(--secondary);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #2c3e2f;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-text h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1f4f2d;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #4a5b42;
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .hero-img {
+            flex: 1;
+            background: #d9e3cf;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            min-height: 280px;
+            background-image: url('https://source.unsplash.com/featured/?village,indonesia,ricefield');
+            background-size: cover;
+            background-position: center;
+        }
+        /* section umum */
+        
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .section-title h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f542c;
+            display: inline-block;
+            border-bottom: 4px solid var(--secondary);
+            padding-bottom: 8px;
+        }
+        
+        .section-title p {
+            color: #6c705b;
+            margin-top: 12px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* kartu data desa */
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s;
+            border: 1px solid #f0ebdb;
+        }
+        
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .info-card h4 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-card p {
+            color: #5f6a53;
+        }
+        /* potensi desa */
+        
+        .potensi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .potensi-item {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: 0.25s ease;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #efe6d4;
+        }
+        
+        .potensi-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .potensi-item h4 {
+            font-size: 1.3rem;
+            margin: 1rem 1.5rem 0.5rem;
+            color: var(--primary);
+        }
+        
+        .potensi-item p {
+            margin: 0 1.5rem 1.5rem;
+            color: #5f6a53;
+        }
+        /* galeri sederhana */
+        
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .galeri-item {
+            border-radius: 1.2rem;
+            overflow: hidden;
+            background: #f5f3ec;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .galeri-item:hover {
+            transform: scale(1.02);
+        }
+        /* Sejarah & demografi */
+        
+        .sejarah-wrapper {
+            background: var(--light-gray);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .sejarah-text {
+            flex: 2;
+        }
+        
+        .demografi-box {
+            flex: 1.2;
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .demografi-box h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary);
+            padding-left: 1rem;
+        }
+        
+        .stat-list {
+            list-style: none;
+        }
+        
+        .stat-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px dashed #e0dacb;
+        }
+        /* footer */
+        
+        footer {
+            background: #1a3120;
+            color: #dfe6d9;
+            padding: 3rem 0 2rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-col h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-col p,
+        .footer-col a {
+            color: #cbd9c1;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+        
+        .sosmed a {
+            margin-right: 1rem;
+            font-size: 1.3rem;
+            color: #e0e8d4;
+            transition: 0.2s;
+        }
+        
+        .sosmed a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #2f4a2c;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 720px) {
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            .nav-flex {
+                flex-direction: column;
+            }
+            .hero-text p {
+                max-width: 100%;
+            }
+            .sejarah-wrapper {
+                flex-direction: column;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo">
+                <h1>Desa Sirahan</h1>
+                <p>Kec. Cluwak · Kab. Pati</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#potensi">Potensi</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero / Beranda -->
+    <section id="beranda" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="badge"><i class="fas fa-map-marker-alt"></i> Bumi Perdamaian</span>
+                <h2>Selamat Datang di <br> Desa Sirahan</h2>
+                <p>Desa yang asri di lereng perbukitan Pati, dengan budaya guyub, hasil bumi melimpah, dan semangat gotong royong yang kuat. Mari mengenal lebih dekat pesona Sirahan.</p>
+                <div class="btn-group">
+                    <a href="#profil" class="btn-primary">Jelajahi Desa <i class="fas fa-arrow-right"></i></a>
+                    <a href="#kontak" class="btn-outline">Kunjungi Kami</a>
+                </div>
+            </div>
+            <div class="hero-img w-full h-64 overflow-hidden">
+                <img src="image.png" alt="Hero Image" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil Singkat & Data Desa -->
+    <section id="profil">
+        <div class="container">
+            <div class="section-title">
+                <h3>Profil Desa Sirahan</h3>
+                <p>Mengenal lebih dekat identitas, demografi, dan kehidupan masyarakat</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-landmark"></i>
+                    <h4>Wilayah & Luas</h4>
+                    <p>± 486,2 Hektar<br> Terdiri dari 3 dusun: Krajan, Krajan Lor, dan Dukuh Sirahan.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Penduduk</h4>
+                    <p>2.870 Jiwa (2024) <br> 980 KK, mayoritas petani dan perajin tahu.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-tree"></i>
+                    <h4>Batas Wilayah</h4>
+                    <p>Utara: Desa Cluwak <br> Selatan: Desa Payak <br> Timur: Gunung Rowo <br> Barat: Desa Mojoagung</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-church"></i>
+                    <h4>Keagamaan & Budaya</h4>
+                    <p>Islam, dengan tradisi Sedekah Bumi & Kupatan, serta seni rebana yang lestari.</p>
+                </div>
+            </div>
+
+            <!-- Sejarah + Demografi lebih detail -->
+            <div class="sejarah-wrapper" style="margin-top: 3rem;">
+                <div class="sejarah-text">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-history"></i> Sejarah Desa</h3>
+                    <p>Desa Sirahan dipercaya berasal dari kata “Sirah” yang berarti air jernih dan “Han” yang menandakan tempat. Konon pada abad ke-17, daerah ini menjadi persinggahan para leluhur yang mencari sumber mata air. Kini Sirahan dikenal sebagai
+                        desa yang subur dan memiliki situs Makam Mbah Sirah, yang dihormati warga. Tradisi “Nyalawadi” masih digelar setiap bulan Sura sebagai wujud syukur atas hasil bumi.</p>
+                    <br>
+                    <p>Sejak tahun 1982, Sirahan resmi menjadi desa definitif di Kecamatan Cluwak. Perkembangan infrastruktur dan sektor pertanian terus digalakkan, namun nuansa pedesaan tetap kental dengan hamparan sawah dan perkebunan durian montong.</p>
+                </div>
+                <div class="demografi-box">
+                    <h4><i class="fas fa-chart-pie"></i> Demografi</h4>
+                    <ul class="stat-list">
+                        <li><span>Laki-laki</span> <span>1.423 jiwa</span></li>
+                        <li><span>Perempuan</span> <span>1.447 jiwa</span></li>
+                        <li><span>Rasio Ketergantungan</span> <span>43,2%</span></li>
+                        <li><span>Mata Pencaharian</span> <span>Petani 54%, Buruh 18%, Wirausaha 15%, Lainnya 13%</span></li>
+                        <li><span>Sarana Pendidikan</span> <span>2 TK, 2 SD, 1 MI</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Potensi Desa (unggulan) -->
+    <section id="potensi" style="background: #fafaf2;">
+        <div class="container">
+            <div class="section-title">
+                <h3>Potensi & Produksi Unggulan</h3>
+                <p>Kekayaan alam & kerajinan lokal yang menjadi kebanggaan Sirahan</p>
+            </div>
+            <div class="potensi-grid">
+                <div class="potensi-item">
+                    <div class="potensi-img" style="background-image: url('https://source.unsplash.com/featured/?durian,fruit');"></div>
+                    <h4>Durian Lokal Sirahan</h4>
+                    <p>Durian montong dan durian tembaga dengan cita rasa legit. Musim panen Desember–Februari menjadi primadona warga Pati & sekitarnya.</p>
+                </div>
+                <div class="potensi-item">
+                    <div class="potensi-img" style="background-image: url('https://source.unsplash.com/featured/?rice,harvest');"></div>
+                    <h4>Beras Organik & Gogo</h4>
+                    <p>Sawah tadah hujan menghasilkan beras pandan wangi dan beras hitam yang mulai diekspor ke kota-kota besar.</p>
+                </div>
+                <div class="potensi-item">
+                    <div class="potensi-img" style="background-image: url('https://source.unsplash.com/featured/?tofu,indonesian');"></div>
+                    <h4>Industri Tahu & Tempe</h4>
+                    <p>Home industry tahu “Sari Rasa” yang terkenal gurih, tersebar di Dusun Krajan, menjadi penggerak ekonomi kreatif.</p>
+                </div>
+                <div class="potensi-item">
+                    <div class="potensi-img" style="background-image: url('https://source.unsplash.com/featured/?handicraft,bamboo');"></div>
+                    <h4>Kerajinan Bambu & Anyaman</h4>
+                    <p>Anyaman besek, tampah, dan kap lampu bambu buatan para perajin lokal yang telah menembus pasar luar daerah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri foto desa (background images unsplash simulasi) -->
+    <section id="galeri">
+        <div class="container">
+            <div class="section-title">
+                <h3>Galeri Suasana Desa</h3>
+                <p>Momen keteduhan dan keseharian warga Desa Sirahan</p>
+            </div>
+            <div class="galeri-grid">
+                <div class="galeri-item" style="background-image: url('https://source.unsplash.com/featured/?village,ricefield,pati');"></div>
+                <div class="galeri-item" style="background-image: url('https://source.unsplash.com/featured/?indonesian-farmers,working');"></div>
+                <div class="galeri-item" style="background-image: url('https://source.unsplash.com/featured/?durian,orchard');"></div>
+                <div class="galeri-item" style="background-image: url('https://source.unsplash.com/featured/?traditional-house,java');"></div>
+                <div class="galeri-item" style="background-image: url('https://source.unsplash.com/featured/?village-mosque,indonesia');"></div>
+                <div class="galeri-item" style="background-image: url('https://source.unsplash.com/featured/?market,traditional,indonesian');"></div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem; font-size: 0.9rem; color: var(--stone);">
+                <i class="fas fa-camera"></i> Dokumentasi kegiatan desa & alam Sirahan
+            </div>
+        </div>
+    </section>
+
+    <!-- Pemerintahan / struktur desa -->
+    <section style="background: #f4f5ef;">
+        <div class="container">
+            <div class="section-title">
+                <h3>Pemerintahan Desa</h3>
+                <p>Pelayanan prima untuk masyarakat Sirahan</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;">
+                <div class="info-card" style="flex:1; min-width: 180px;">
+                    <i class="fas fa-user-tie"></i>
+                    <h4>Kepala Desa</h4>
+                    <p>Bapak Sunardi, S.Sos</p>
+                    <small>Periode 2020-2026</small>
+                </div>
+                <div class="info-card" style="flex:1; min-width: 180px;">
+                    <i class="fas fa-file-alt"></i>
+                    <h4>Sekretaris Desa</h4>
+                    <p>Ibu Sri Lestari, S.E.</p>
+                </div>
+                <div class="info-card" style="flex:1; min-width: 180px;">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h4>BPD & LPMD</h4>
+                    <p>Sinergi membangun desa yang maju dan berbudaya</p>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; text-align: center; background: white; border-radius: 2rem; padding: 1.5rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                <i class="fas fa-balance-scale"></i> <strong>Visi :</strong> “Terwujudnya Desa Sirahan yang Berdaya Saing, Agamis, dan Lestari” <br>
+                <strong>Misi :</strong> Mengembangkan potensi pertanian & UMKM, meningkatkan kualitas SDM serta infrastruktur desa.
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak & peta sederhana -->
+    <section id="kontak">
+        <div class="container">
+            <div class="section-title">
+                <h3>Hubungi Kami</h3>
+                <p>Kantor Desa Sirahan siap melayani & mendapatkan informasi lebih lanjut</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+                <div style="flex: 1; background: white; border-radius: 1.5rem; padding: 2rem; box-shadow: var(--shadow-sm);">
+                    <i class="fas fa-map-pin" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem; display: inline-block;"></i>
+                    <h4>Alamat Kantor</h4>
+                    <p>Jl. Raya Sirahan No. 47, Dusun Krajan, Desa Sirahan, Kecamatan Cluwak, Kabupaten Pati, Jawa Tengah 59172</p>
+                    <hr style="margin: 1rem 0; border-color:#ece3d2;">
+                    <p><i class="fas fa-phone-alt"></i> +62 857 2890 1123</p>
+                    <p><i class="fas fa-envelope"></i> desasirahan@patikab.go.id</p>
+                    <div class="sosmed" style="margin-top: 1rem;">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div style="flex: 1; background: #e9e7dd; border-radius: 1.5rem; padding: 1rem; min-height: 260px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1303.668062732118!2d110.91423071528135!3d-6.5198732076278265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e712fe31bf34425%3A0xb42a6ce182c2de3a!2sBalai%20Desa%20Sirahan!5e0!3m2!1sid!2sid!4v1780490135635!5m2!1sid!2sid"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Desa Sirahan</h4>
+                <p>Desa yang terus berkembang dengan menjunjung kearifan lokal dan semangat inovasi. Mari bersama membangun Sirahan yang makmur dan berbudaya.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <p><a href="#beranda">Beranda</a></p>
+                <p><a href="#profil">Profil Desa</a></p>
+                <p><a href="#potensi">Potensi & Produk</a></p>
+                <p><a href="#galeri">Galeri</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak Layanan</h4>
+                <p><i class="fas fa-phone-alt"></i> (0295) 444123</p>
+                <p><i class="fas fa-envelope"></i> sirahan.cluwak@desa.id</p>
+                <div class="sosmed">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2025 Pemerintah Desa Sirahan, Kecamatan Cluwak, Kabupaten Pati. Seluruh hak cipta dilindungi.</p>
+            <p style="margin-top: 8px;">Dikelola oleh Tim Informasi Publik Desa Sirahan</p>
+        </div>
+    </footer>
+</body>
+
+</html>
